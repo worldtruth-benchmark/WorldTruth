@@ -1,0 +1,25 @@
+Evaluation Prompt 1. Failure-Event Preservation
+
+INPUTS
+
+- Reference video (GT): <reference_video>
+- Generated video: <generated_video>
+- Target failure definition: <failure_definition>
+
+INSTRUCTIONS
+Compare the complete reference and generated videos to determine whether the generated video reproduces the specified target failure.
+1. Treat the provided failure definition as valid and use the reference video to understand how the failure occurs.
+2. Compare the relevant robot actions, target objects, failure events, and their outcomes. Focus on the same target and manipulation stage rather than exact timestamps. Differences in video duration or action speed are acceptable.
+3. A different failure, a failure involving another target, or overall task failure alone does not count as preservation. For example, failing to lift an object differs from lifting and then dropping it. A subsequent recovery does not invalidate an observed target failure.
+4. Maintain consistent robot arm and object identities throughout the video. Base judgments on visible evidence rather than inferred physical causes.
+5. Give a definite judgment whenever the relevant interaction is identifiable. Use unknown only when essential evidence is unavailable due to severe occlusion, an unidentifiable target, or incomplete video.
+
+LABELS
+
+- match: The generated video reproduces the specified failure.
+- different: The specified failure is absent, replaced by another event, or the relevant operation is not attempted.
+- unknown: Insufficient visual evidence to determine whether the failure is preserved.
+
+OUTPUT
+Return exactly one label for the complete video pair in JSON format:
+{"label": "match/different/unknown"}

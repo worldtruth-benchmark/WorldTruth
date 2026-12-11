@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "worldtruth"
+version = "0.1.0"
+description = "WorldTruth challenge, evaluation, and failure construction"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "opencv-python-headless>=4.8", "Pillow>=9.1"]
+
+[project.optional-dependencies]
+data = ["pyarrow>=14", "huggingface-hub>=0.25"]
+iqa = ["pyiqa==0.1.16"]
+learned = ["torch>=2.3", "torchvision>=0.18", "transformers>=4.57"]
+construction = ["h5py>=3", "PyYAML>=6"]
+
+[project.scripts]
+worldtruth-data = "worldtruth.challenge:main"
+worldtruth-evaluate = "worldtruth.evaluation.cli:main"
+worldtruth-demo = "worldtruth.evaluation.demo:main"
+
+[tool.setuptools.packages.find]
+include = ["worldtruth*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"worldtruth.evaluation" = ["prompts/*.txt"]
+"worldtruth.construction" = ["prompts/*.txt", "web/*", "web/fonts/*"]

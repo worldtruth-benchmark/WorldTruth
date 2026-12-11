@@ -1,0 +1,23 @@
+# Python environment and packaging
+__pycache__/
+*.egg-info/
+/.venv/
+/build/
+/dist/
+
+# Local credentials
+.env
+
+# Challenge and demo paths used in README.md
+/data/
+/predictions/
+/outputs/
+/first.png
+/scores.json
+/scores.json.lock
+
+# Local evaluation manifests and reference-box cache
+failure_definitions.csv
+pairs.csv
+reference-boxes.sqlite3
+reference-boxes.sqlite3-*

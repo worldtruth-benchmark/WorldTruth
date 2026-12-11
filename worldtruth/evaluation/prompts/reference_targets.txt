@@ -1,0 +1,17 @@
+Evaluation Prompt 2. Reference Target Identification and Localization
+
+REQUEST 1. TARGET IDENTIFICATION
+Input: Chronologically sampled reference video (GT) frames.
+Instructions:
+1. Identify all visible and recognizable scene objects and robot wrists. Exclude tables, shadows, and robot components from the object list. Define wrists as the short connections between the grippers and robot arms.
+2. Assign each target a unique ID, type, and brief description based on its appearance or initial position. Identify wrists by their initial image-side positions (left or right).
+3. Maintain consistent target identities throughout the video, even when objects move or robot arms cross.
+Output: Return the target IDs, types, and descriptions without bounding boxes or event detection.
+
+REQUEST 2. TARGET LOCALIZATION
+Input: <count> reference frames at 320 × 240 resolution, ordered from G<first> to G<last>, with timestamps <times> and target identities <targets>.
+Instructions:
+1. Locate each identified target in every reference frame, maintaining the target identities and order established in Request 1.
+2. Use bounding boxes in the format [left, top, right, bottom]. Object boxes should tightly enclose visible object regions, while wrist boxes should cover only the short gripper-arm connections, excluding forearms and fingertips.
+3. For partially occluded targets, annotate the identifiable visible region. Use null only when a target is outside the frame, severely occluded, or unidentifiable.
+Output: Return a bounding-box matrix with rows ordered by frames and columns ordered by target IDs. Each entry contains the corresponding bounding box or null.

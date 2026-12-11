@@ -1,0 +1,48 @@
+Evaluation Prompt 3. Interaction Anomaly Evaluation
+
+INPUTS
+
+- Reference video (GT): <reference_video>
+- Generated video: <generated_video>
+- Reference wrist and object bounding boxes: <reference_boxes> (Track A only)
+
+INSTRUCTIONS
+Evaluate visible action mismatches (VAM), visual structure defects (VSD), and, for aligned Track A videos, wrist and object position anomalies (WPA and OPA).
+
+1. Video Alignment
+Sample both videos at 4 fps. For VAM and VSD, divide the reference video into approximately one-second segments and divide the generated video into the same number of segments. Compare corresponding segments in chronological order, including any shorter final segment.
+For WPA and OPA, compare reference and generated frames at matching timestamps, excluding their shared first frame.
+
+2. Visible Action Mismatch (VAM)
+Compare robot actions in corresponding segments, including which arm or object moves, how it moves or turns, gripper opening or closing, and action order. Use neighboring segments for context.
+
+- match: Robot actions agree, including when both segments are stationary.
+- different: An action is missing, extra, or visibly different.
+- unknown: Insufficient visual evidence to compare the actions.
+
+Count each mismatched segment once, regardless of the number of differences.
+
+3. Visual Structure Defect (VSD)
+Examine the robot, grippers, and scene objects in each generated video segment.
+
+- defect: Visible structural errors, including unexplained disappearance, missing parts, severe deformation, or structural breakage.
+- normal: No structural defect is observed. Normal occlusion, objects leaving the frame, and natural joint movements are not defects.
+- unknown: Insufficient visual evidence to judge structural integrity.
+
+Count each defective segment once, regardless of the number of defects.
+
+4. Wrist and Object Position Anomalies (WPA and OPA)
+For Track A, use the reference bounding boxes to evaluate the positions of the same wrists and objects in corresponding generated frames. Maintain consistent target identities across frames.
+
+- normal: The target remains within or near its reference box, allowing minor boundary deviations.
+- abnormal: The center or most of the visible target lies clearly outside its reference box.
+- unknown: The target is outside the frame, severely occluded, unidentifiable, or lacks a valid reference box.
+
+Judge spatial position rather than normal rotation or appearance changes. Evaluate each wrist or object separately in every sampled frame.
+
+GENERAL RULES
+Base all judgments on visible evidence without inferring hidden physical causes. Maintain consistent robot arm and object identities throughout the videos. Use unknown only when the available visual evidence is insufficient for a reliable judgment.
+
+OUTPUT
+Return one label for each corresponding video segment for VAM and VSD. For WPA and OPA, return one label for each target in every evaluated frame. Preserve the temporal and target order.
+Use the categorical labels defined above. Unknown judgments must remain separate from normal and anomalous judgments.
