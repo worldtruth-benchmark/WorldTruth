@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <defs>
+    <clipPath id="ocean"><circle cx="20" cy="20" r="18"/></clipPath>
+  </defs>
+  <circle cx="20" cy="20" r="18" fill="#1967d2"/>
+  <g clip-path="url(#ocean)" fill="#d3eeff">
+    <path d="m18 4 3-4 15 2 7 10-5 6-4-1-2 5-3-4-2 1-3-5-4-1-2 1-2-2 1-3 3-1 2-3-1-1-3 3-2-1z"/>
+    <path d="m16 15 5-1 4 2 1 4 4 1-3 4-1 5-4 5-2-2-2-8-4-1-2-4 2-4z"/>
+    <path d="m29 28 1-2 1 1-1 4-2 1zM0 7l8-3 3 2-2 4-3 2-1 4 2 3-2 1-5-5zM4 21l4 1 4 4-2 4-3 1-1 6-3-4 1-5-2-4z"/>
+  </g>
+  <circle cx="20" cy="20" r="18" fill="none" stroke="#185abc" stroke-width="1.5"/>
+</svg>
