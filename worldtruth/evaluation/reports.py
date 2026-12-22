@@ -1,12 +1,30 @@
 """Aggregate metric results and save JSON reports independently of the CLI."""
 
 import json
+import math
 from pathlib import Path
 from statistics import mean
 from tempfile import TemporaryDirectory
 
-
 ANOMALY_METRICS = ("VAM", "WPA", "VSD", "OPA")
+
+
+def _validate_saved_metrics(pair):
+    """Check the judge and scalar contracts before skipping a completed row."""
+    for name, value in pair["metrics"].items():
+        if name == "FEP":
+            valid = value in ("match", "different", "unknown")
+        elif name in ANOMALY_METRICS:
+            valid = (
+                isinstance(value, dict)
+                and all(type(value.get(key)) is int and value[key] >= 0
+                        for key in ("count", "valid", "unknown"))
+                and value["count"] <= value["valid"]
+            )
+        else:
+            valid = type(value) is int or (type(value) is float and math.isfinite(value))
+        if not valid:
+            raise ValueError(f"Invalid saved {name} metric for pair {pair['id']}")
 
 
 def aggregate(results, selected):
@@ -59,13 +77,14 @@ class EvaluationReport:
         if not isinstance(state, dict) or state.get("signature") != signature:
             raise ValueError("Existing report does not match this evaluation. Use a new --output path.")
         pairs = saved.get("pairs")
-        if not isinstance(pairs, list) or len(pairs) > self.total:
+        if not isinstance(pairs, list) or len(pairs) > min(self.total, len(rows)):
             raise ValueError("Invalid saved evaluation results")
         for pair, row in zip(pairs, rows):
             if (not isinstance(pair, dict) or pair.get("id") != row["id"]
                     or pair.get("model") != row.get("model") or not isinstance(pair.get("metrics"), dict)
                     or set(pair["metrics"]) != set(self.selected)):
                 raise ValueError("Saved evaluation results do not match the completed input rows")
+            _validate_saved_metrics(pair)
         annotations = state.get("reference_annotations", {})
         offset = state.get("replay_offset", 0)
         completed = {self.reference_ids[row["reference"]]: row["reference"] for row in rows[:len(pairs)]}
